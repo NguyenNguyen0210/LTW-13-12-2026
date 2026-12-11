@@ -1,0 +1,19 @@
+<header th:fragment="header" xmlns:th="http://www.thymeleaf.org">
+    <nav aria-label="Điều hướng chính">
+        <a class="brand" th:href="@{/}">Spring Security · Ví dụ 2</a>
+        <a th:if="${currentUser == null}" th:href="@{/login}">Đăng nhập</a>
+
+        <a th:if="${currentUser != null and currentUser.roleName == 'ADMIN'}" th:href="@{/admin}">Quản trị</a>
+        <div class="profile" th:if="${currentUser != null}">
+            <img class="avatar" width="40" height="40" alt="Ảnh đại diện"
+                 th:src="@{${currentUser.images ?: '/images/avatar-default.png'}}">
+            <strong th:text="${currentUser.fullName}"></strong>
+            <span th:text="${'(' + currentUser.username + ')'}"></span>
+            <span th:text="${currentUser.email}"></span>
+            <span th:text="${'ROLE_' + currentUser.roleName}"></span>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Đăng xuất</button>
+            </form>
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trang chủ UTEShop</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main>
+    <section>
+        <h1>Trang chủ UTEShop</h1>
+        <p th:if="${currentUser == null}">Đăng nhập để quản lý sản phẩm của bạn.</p>
+        <div th:if="${currentUser != null}">
+            <p>Xin chào <strong th:text="${currentUser.fullName}"></strong>.</p>
+            <p>Sản phẩm của bạn <strong th:text="${productCount}"></strong></p>
+        </div>
+        <div th:if="${totalUsers != null}">
+            <p>Tổng người dùng <strong th:text="${totalUsers}"></strong></p>
+            <p>Tổng sản phẩm <strong th:text="${totalProducts}"></strong></p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

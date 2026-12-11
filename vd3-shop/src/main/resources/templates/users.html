@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Người dùng</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main>
+<section>
+    <h1>Người dùng</h1>
+    <div class="actions">
+        <form class="actions" th:action="@{/users}" method="get">
+            <label>Tìm kiếm <input name="keyword" type="search" th:value="${keyword}"></label>
+            <label>Số dòng
+                <select name="size">
+                    <option th:each="n : ${pageSizes}" th:value="${n}" th:text="${n}" th:selected="${pageData.size == n}"></option>
+                </select>
+            </label>
+            <button type="submit">Tìm</button>
+        </form>
+        <a class="button" th:href="@{/users/create}">Thêm người dùng</a>
+    </div>
+    <p th:text="${'Số kết quả ' + pageData.totalElements}"></p>
+    <p th:if="${pageData.empty}">Không có dữ liệu phù hợp.</p>
+    <div class="table-wrap" th:unless="${pageData.empty}">
+    <table>
+        <thead><tr><th>Username</th><th>Email</th><th>Họ tên</th><th>Vai trò</th><th>Trạng thái</th><th>Sản phẩm</th><th>Thao tác</th></tr></thead>
+        <tbody>
+        <tr th:each="row : ${pageData.content}" th:with="item=${row.user}">
+            <td th:text="${item.username}"></td>
+            <td th:text="${item.email}"></td>
+            <td th:text="${item.fullName}"></td>
+            <td th:text="${item.roleName}"></td>
+            <td th:text="${item.enabled ? 'Hoạt động' : 'Vô hiệu'}"></td>
+            <td th:text="${row.productCount}"></td>
+            <td class="actions">
+                <a th:href="@{/users/edit/{id}(id=${item.id})}">Sửa</a>
+                <form th:if="${item.id != currentUser.id}" th:action="@{/users/delete/{id}(id=${item.id})}" method="post">
+                    <button class="danger" type="submit">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+    <div class="actions" th:if="${pageData.totalPages > 1 or pageData.number > 0}">
+        <a th:if="${pageData.hasPrevious()}" th:href="@{/users(keyword=${keyword},page=${pageData.number - 1},size=${pageData.size})}">Trang trước</a>
+        <span th:text="${'Trang ' + (pageData.number + 1) + ' / ' + pageData.totalPages}"></span>
+        <a th:if="${pageData.hasNext()}" th:href="@{/users(keyword=${keyword},page=${pageData.number + 1},size=${pageData.size})}">Trang sau</a>
+    </div>
+</section>
+</main>
+</body>
+</html>

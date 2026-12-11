@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head><title>UTEShop</title></head>
+<body>
+<main layout:fragment="content">
+    <section>
+        <h1 th:text="${heading}"></h1>
+        <p th:if="${currentUser != null}">Xin chào <strong th:text="${currentUser.fullName}"></strong>.</p>
+    </section>
+</main>
+</body>
+</html>

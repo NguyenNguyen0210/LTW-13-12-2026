@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Người dùng</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main>
+<section>
+    <h1 th:text="${editing ? 'Sửa người dùng' : 'Thêm người dùng'}"></h1>
+    <p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+    <form class="fields" th:action="@{${action}}" th:object="${userForm}" method="post">
+        <ul class="error" role="alert" th:if="${#fields.hasAnyErrors()}">
+            <li th:each="message : ${#fields.allErrors()}" th:text="${message}"></li>
+        </ul>
+        <label>Username <input th:field="*{username}" minlength="3" maxlength="50" required></label>
+        <label>Email <input type="email" th:field="*{email}" maxlength="150" required></label>
+        <label>Họ tên <input th:field="*{fullName}" maxlength="150" required></label>
+        <label>Vai trò
+            <select th:field="*{roleName}">
+                <option value="USER">USER</option>
+                <option value="ADMIN">ADMIN</option>
+            </select>
+        </label>
+        <label>Mật khẩu
+            <input type="password" name="password" minlength="8" th:required="${!editing}" autocomplete="new-password"
+                   th:attr="aria-describedby=${editing ? 'password-hint' : null}">
+        </label>
+        <small th:if="${editing}" id="password-hint">Để trống để giữ mật khẩu hiện tại.</small>
+        <div><label><span><input type="checkbox" th:field="*{enabled}"> Đang hoạt động</span></label></div>
+        <div class="actions"><button type="submit">Lưu</button><a th:href="@{/users}">Quay lại</a></div>
+    </form>
+</section>
+</main>
+</body>
+</html>

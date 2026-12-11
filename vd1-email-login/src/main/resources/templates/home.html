@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trang chủ</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main>
+    <section>
+        <h1 th:text="${heading}"></h1>
+        <p th:if="${currentUser != null}">Xin chào <strong th:text="${currentUser.fullName}"></strong>.</p>
+        <p th:if="${currentUser == null}"><a th:href="@{/login}">Đăng nhập bằng email</a></p>
+    </section>
+</main>
+</body>
+</html>

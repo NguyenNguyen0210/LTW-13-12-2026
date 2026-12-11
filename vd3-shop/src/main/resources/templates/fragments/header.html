@@ -1,0 +1,19 @@
+<header th:fragment="header" xmlns:th="http://www.thymeleaf.org">
+    <nav aria-label="Điều hướng chính">
+        <a class="brand" th:href="@{/}">UTEShop</a>
+        <a th:if="${currentUser == null}" th:href="@{/login}">Đăng nhập</a>
+        <a th:if="${currentUser == null}" th:href="@{/register}">Đăng ký</a>
+        <a th:if="${currentUser != null}" th:href="@{/products}">Sản phẩm</a>
+
+        <a th:if="${currentUser != null and currentUser.roleName == 'ADMIN'}" th:href="@{/users}">Người dùng</a>
+        <div class="profile" th:if="${currentUser != null}">
+            <strong th:text="${currentUser.fullName}"></strong>
+            <span th:text="${'(' + currentUser.username + ')'}"></span>
+            <span th:text="${currentUser.email}"></span>
+            <span th:text="${'ROLE_' + currentUser.roleName}"></span>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Đăng xuất</button>
+            </form>
+        </div>
+    </nav>
+</header>

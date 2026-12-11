@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Xác minh OTP</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main>
+<section class="narrow">
+    <h1 th:text="${registration ? 'Xác minh đăng ký' : 'Đặt lại mật khẩu'}"></h1>
+    <p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+    <p class="success" role="status" th:if="${notice}" th:text="${notice}"></p>
+    <form class="fields" th:action="@{${action}}" method="post">
+        <label>Email <input type="email" name="email" autocomplete="email" th:value="${email}" maxlength="150" required></label>
+        <label>Mã OTP <input name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+        <label th:if="${registration}">Username
+            <input name="username" autocomplete="username" th:value="${username}" minlength="3" maxlength="50" required>
+        </label>
+        <label th:if="${registration}">Họ tên
+            <input name="fullName" autocomplete="name" th:value="${fullName}" maxlength="150" required>
+        </label>
+        <label>Mật khẩu mới <input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+        <div><button type="submit">Xác nhận</button></div>
+    </form>
+    <form th:if="${registration and !#strings.isEmpty(email)}" th:action="@{/resend-register-otp}" method="post">
+        <p><input type="hidden" name="email" th:value="${email}"><button type="submit">Gửi lại mã</button></p>
+    </form>
+    <p th:unless="${registration}"><a th:href="@{/forgot-password}">Yêu cầu mã mới</a></p>
+</section>
+</main>
+</body>
+</html>

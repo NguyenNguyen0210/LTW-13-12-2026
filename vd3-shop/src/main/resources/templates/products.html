@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main>
+<section>
+    <h1>Sản phẩm</h1>
+    <div class="actions">
+        <form class="actions" th:action="@{/products}" method="get">
+            <label>Tìm kiếm <input name="keyword" type="search" th:value="${keyword}"></label>
+            <label>Số dòng
+                <select name="size">
+                    <option th:each="n : ${pageSizes}" th:value="${n}" th:text="${n}" th:selected="${pageData.size == n}"></option>
+                </select>
+            </label>
+            <button type="submit">Tìm</button>
+        </form>
+        <a class="button" th:href="@{/products/create}">Thêm sản phẩm</a>
+    </div>
+    <p th:text="${'Số kết quả ' + pageData.totalElements}"></p>
+    <p th:if="${pageData.empty}">Không có dữ liệu phù hợp.</p>
+    <div class="table-wrap" th:unless="${pageData.empty}">
+    <table>
+        <thead><tr><th>Ảnh</th><th>Tên</th><th>Mô tả</th><th>Giá</th><th>Chủ sở hữu</th><th>Thao tác</th></tr></thead>
+        <tbody>
+        <tr th:each="row : ${pageData.content}" th:with="item=${row}">
+            <td><img th:if="${item.imageUrl != null}" th:src="@{${item.imageUrl}}" width="64" height="48" alt=""
+                     th:attr="alt=${item.name}"></td>
+            <td th:text="${item.name}"></td>
+            <td th:text="${item.description}"></td>
+            <td th:text="${item.price}"></td>
+            <td th:text="${item.ownerName}"></td>
+            <td class="actions">
+                <a th:href="@{/products/edit/{id}(id=${item.id})}">Sửa</a>
+                <form th:action="@{/products/delete/{id}(id=${item.id})}" method="post">
+                    <button class="danger" type="submit">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+    <div class="actions" th:if="${pageData.totalPages > 1 or pageData.number > 0}">
+        <a th:if="${pageData.hasPrevious()}" th:href="@{/products(keyword=${keyword},page=${pageData.number - 1},size=${pageData.size})}">Trang trước</a>
+        <span th:text="${'Trang ' + (pageData.number + 1) + ' / ' + pageData.totalPages}"></span>
+        <a th:if="${pageData.hasNext()}" th:href="@{/products(keyword=${keyword},page=${pageData.number + 1},size=${pageData.size})}">Trang sau</a>
+    </div>
+</section>
+</main>
+</body>
+</html>

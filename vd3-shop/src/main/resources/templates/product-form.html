@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main>
+<section>
+    <h1 th:text="${editing ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}"></h1>
+    <p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+    <form class="fields" th:action="@{${action}}" th:object="${productForm}" method="post" enctype="multipart/form-data">
+        <ul class="error" role="alert" th:if="${#fields.hasAnyErrors()}">
+            <li th:each="message : ${#fields.allErrors()}" th:text="${message}"></li>
+        </ul>
+        <label>Tên sản phẩm <input th:field="*{name}" maxlength="150" required></label>
+        <label>Mô tả <textarea rows="4" th:field="*{description}" maxlength="1000"></textarea></label>
+        <label>Giá <input type="number" th:field="*{price}" step="0.01" min="0" required></label>
+        <img th:if="${imageUrl != null}" th:src="@{${imageUrl}}" width="120" alt="Ảnh hiện tại">
+        <label>Ảnh PNG hoặc JPEG <input type="file" name="image" accept="image/png,image/jpeg"></label>
+        <div class="actions"><button type="submit">Lưu</button><a th:href="@{/products}">Quay lại</a></div>
+    </form>
+</section>
+</main>
+</body>
+</html>
